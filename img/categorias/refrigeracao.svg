@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Refrigeração">
+  <rect width="400" height="300" fill="#eef2f7"/>
+  <g transform="translate(128 56) scale(6)" fill="none" stroke="#64748b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 7 12.5 4.5 15 5M13.8 12c3.2-1 5.7.5 5.2 3M12 13.8c1 3.2-.5 5.7-3 5.2M10.2 12C7 13 4.5 11.5 5 9"/></g>
+  <text x="200" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#94a3b8">Refrigeração</text>
+</svg>

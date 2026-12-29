@@ -1,0 +1,136 @@
+/* Página do carrinho. */
+.page-head{padding:56px 0 8px;}
+.page-head h1{font-size:34px;}
+.page-head .count{color:var(--gray-text);font-size:15px;margin-top:6px;}
+.cart-layout{display:grid; grid-template-columns:1fr 380px; gap:32px; padding:32px 0 100px; align-items:start;}
+.cart-items{display:flex;flex-direction:column;gap:16px;}
+.item-card{display:flex;align-items:center;gap:20px; background:var(--white); border:1px solid var(--border); border-radius:var(--radius-md); box-shadow:var(--shadow-xs); padding:18px; transition:box-shadow .2s;}
+.item-card:hover{box-shadow:var(--shadow-sm);}
+.item-thumb{width:96px;height:96px;flex-shrink:0; background:var(--gray-bg); border-radius:var(--radius-sm); display:flex;align-items:center;justify-content:center;}
+.item-thumb svg{width:50%;height:50%;stroke:var(--black);fill:none;stroke-width:1.3;opacity:0.82;}
+.item-info{flex:1;min-width:0;}
+.item-brand{font-size:11.5px;color:var(--gray-text);text-transform:uppercase;letter-spacing:0.05em;font-weight:600;}
+.item-name{font-size:15.5px;font-weight:600;margin-top:3px;line-height:1.35;}
+.item-unit{font-size:13.5px;color:var(--gray-text);margin-top:6px;}
+.item-unit strong{color:var(--black);font-weight:600;}
+.qty-control{display:flex;align-items:center;gap:0; border:1px solid var(--border); border-radius:999px; overflow:hidden; flex-shrink:0;}
+.qty-control button{width:32px;height:32px; display:flex;align-items:center;justify-content:center; color:var(--black); font-size:16px;font-weight:600; transition:background .15s, color .15s;}
+.qty-control button:hover{background:var(--gray-bg);color:var(--blue);}
+.qty-control span{width:34px;text-align:center;font-weight:600;font-size:14px;}
+.item-total{width:104px;text-align:right;flex-shrink:0; font-family:'Manrope',sans-serif;font-weight:700;font-size:17px;}
+.item-remove{color:var(--gray-text); width:34px;height:34px; display:flex;align-items:center;justify-content:center; border-radius:8px; flex-shrink:0; transition:color .2s, background .2s;}
+.item-remove:hover{color:#DC2626;background:#FEF2F2;}
+.item-remove svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;}
+.continue-shopping{display:inline-flex;align-items:center;gap:8px; font-weight:600;font-size:14.5px;color:var(--black); margin-top:10px;padding:6px 0; transition:color .2s; width:fit-content;}
+.continue-shopping:hover{color:var(--blue);}
+.summary-card{background:var(--white); border:1px solid var(--border); border-radius:var(--radius-md); box-shadow:var(--shadow-sm); padding:26px; position:sticky; top:96px;}
+.summary-card h3{font-size:18px;margin-bottom:20px;}
+.summary-row{display:flex;justify-content:space-between;align-items:center; font-size:14.5px;color:var(--gray-text); padding:10px 0;}
+.summary-row span:last-child{color:var(--black);font-weight:500;}
+.summary-row.discount span:last-child{color:var(--blue-dark);}
+.summary-divider{height:1px;background:var(--border);margin:8px 0 14px;}
+.summary-total{display:flex;justify-content:space-between;align-items:baseline; margin-bottom:22px;}
+.summary-total span:first-child{font-size:15px;font-weight:600;color:var(--black);}
+.summary-total span:last-child{font-family:'Manrope',sans-serif;font-size:26px;font-weight:800;color:var(--black);}
+.checkout-btn{width:100%;padding:16px;font-size:15.5px;}
+.secure-note{display:flex;align-items:center;justify-content:center;gap:7px; font-size:12.5px;color:var(--gray-text); margin-top:14px;}
+.secure-note svg{width:14px;height:14px;stroke:var(--gray-text);fill:none;stroke-width:1.6;}
+.coupon-block{margin-top:24px;padding-top:22px;border-top:1px solid var(--border);}
+.coupon-block label{font-size:13.5px;font-weight:600;display:block;margin-bottom:10px;}
+.coupon-row{display:flex;gap:8px;}
+.coupon-row input{flex:1;min-width:0; border:1px solid var(--border); border-radius:10px; padding:11px 14px; font-size:13.5px; outline:none; transition:border-color .2s; text-transform:uppercase;}
+.coupon-row input::placeholder{color:var(--gray-text);text-transform:none;}
+.coupon-row input:focus{border-color:var(--blue);}
+.coupon-apply{background:var(--black); color:#fff; font-size:13.5px;font-weight:600; padding:0 18px; border-radius:10px; white-space:nowrap; transition:background .2s;}
+.coupon-apply:hover{background:var(--blue-dark);}
+.empty-state{display:none; flex-direction:column;align-items:center;text-align:center; padding:100px 20px; background:var(--gray-bg); border-radius:var(--radius-lg); margin:32px 0 100px;}
+.empty-state.show{display:flex;}
+.cart-layout.hidden{display:none;}
+.empty-icon{width:96px;height:96px;border-radius:50%; background:var(--white); box-shadow:var(--shadow-sm); display:flex;align-items:center;justify-content:center; margin-bottom:28px;}
+.empty-icon svg{width:42px;height:42px;stroke:var(--gray-text);fill:none;stroke-width:1.4;}
+.empty-state h2{font-size:22px;margin-bottom:8px;}
+.empty-state p{color:var(--gray-text);font-size:15px;margin-bottom:30px;max-width:320px;}
+@media (max-width:960px){
+  .cart-layout{grid-template-columns:1fr;}
+  .summary-card{position:static;}
+}
+@media (max-width:640px){
+  .container{padding:0 20px;}
+  .page-head{padding:36px 0 4px;}
+  .page-head h1{font-size:26px;}
+  .item-card{flex-wrap:wrap;padding:16px;}
+  .item-thumb{width:76px;height:76px;}
+  .item-info{order:1;width:calc(100% - 96px);}
+  .item-remove{order:2;}
+  .qty-control{order:3;margin-top:12px;}
+  .item-total{order:4;margin-top:12px;width:auto;margin-left:auto;text-align:right;}
+  .empty-state{padding:70px 20px;}
+}
+/* ---------- Ajustes: cupom, itens sem estoque ---------- */
+.cart-page main{padding-bottom:60px}
+.item-thumb img{margin:auto}
+.item-name{display:block;color:inherit}
+a.item-name:hover{color:var(--blue)}
+.item-card.unavailable{border-color:#fca5a5;background:#fffafa}
+.item-alert{margin-top:6px;font-size:12px;font-weight:700;color:#b42318}
+.cart-warning{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:14px}
+.checkout-btn{width:100%;text-align:center}
+.coupon-applied{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#ecfdf5;border:1px solid #bbf7d0;border-radius:8px;padding:10px 12px;font-size:13px;margin-top:8px}
+.coupon-applied button{color:#b42318;font-weight:700;font-size:12px}
+.coupon-msg{font-size:12px;margin-top:6px;min-height:16px}
+.coupon-msg.ok{color:#067647}
+.coupon-msg.error{color:#b42318}
+.summary-row small{color:var(--gray-text);font-size:12px}
+
+/* ---------- PC montado (peças do Monte seu PC agrupadas) ---------- */
+.build-card{background:var(--white);border:1px solid #c7d7f5;border-radius:var(--radius-md);box-shadow:var(--shadow-xs);overflow:hidden}
+.build-head{width:100%;display:flex;align-items:center;gap:16px;padding:18px;text-align:left;background:linear-gradient(135deg,#eff6ff 0%,#fff 65%);transition:background .2s}
+.build-head:hover{background:linear-gradient(135deg,#e0ecff 0%,#fff 65%)}
+.build-icon{width:64px;height:64px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(145deg,#3B82F6,#1D4ED8);box-shadow:0 8px 18px -6px rgba(37,99,235,.55)}
+.build-icon svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.build-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.build-kicker{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--blue)}
+.build-info strong{font-family:'Manrope',sans-serif;font-size:18px;font-weight:800;margin-top:1px}
+.build-info small{color:var(--gray-text);font-size:13.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.build-alert{font-style:normal;font-size:12px;font-weight:700;color:#b42318;margin-top:4px}
+.build-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.build-total{font-family:'Manrope',sans-serif;font-size:19px;font-weight:800}
+.build-toggle{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--blue)}
+.build-toggle::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.build-head[aria-expanded="true"] .build-toggle::after{transform:rotate(-135deg) translate(-2px,-1px)}
+.build-body{border-top:1px solid #e3eaf6;padding:14px 16px 16px;background:#fbfcfe;animation:buildOpen .2s ease}
+@keyframes buildOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.build-items{display:flex;flex-direction:column;gap:10px}
+.build-items .item-card{box-shadow:none;padding:12px 14px;gap:16px}
+.build-items .item-thumb{width:64px;height:64px}
+.build-items .item-name{font-size:14.5px}
+.build-items .item-brand{color:var(--blue)}
+.build-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.build-link{font-size:13.5px;font-weight:600;color:var(--blue)}
+.build-link:hover{text-decoration:underline}
+.build-remove{font-size:13.5px;font-weight:600;color:#b42318;padding:7px 12px;border-radius:8px}
+.build-remove:hover{background:#fef2f2}
+/* A coluna dos itens nunca fica mais larga que a tela (textos longos quebram em vez de empurrar o layout) */
+.cart-layout>div,.cart-items,.build-card,.build-body{min-width:0}
+@media (max-width:640px){
+  .build-info small{white-space:normal}
+  .build-head{flex-wrap:wrap;gap:12px;padding:14px}
+  .build-icon{width:48px;height:48px;border-radius:12px}
+  .build-icon svg{width:24px;height:24px}
+  .build-info{width:calc(100% - 64px)}
+  .build-right{flex-direction:row;justify-content:space-between;align-items:center;width:100%}
+  .build-body{padding:12px}
+}
+
+/* Celular: cada produto em duas linhas — [foto | nome | Remover] e [quantidade ........ preço] */
+@media (max-width:640px){
+  .item-card{display:grid;grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"thumb info remove" "qty qty total";gap:12px 12px;align-items:center}
+  .item-card .item-thumb{grid-area:thumb;width:64px;height:64px}
+  .item-card .item-info{grid-area:info;width:auto;order:0}
+  .item-card .item-remove{grid-area:remove;order:0;width:auto;padding:0 6px;align-self:start;font-size:13px}
+  .item-card .qty-control{grid-area:qty;order:0;margin:0;justify-self:start}
+  .item-card .item-total{grid-area:total;order:0;margin:0;width:auto}
+  .build-items .item-card{padding:12px}
+  .build-items .item-thumb{width:56px;height:56px}
+  .build-items .item-card{grid-template-columns:56px minmax(0,1fr) auto}
+}

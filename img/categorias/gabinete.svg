@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Gabinete">
+  <rect width="400" height="300" fill="#eef2f7"/>
+  <g transform="translate(128 56) scale(6)" fill="none" stroke="#64748b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="15" r="3"/><path d="M9 6h6M9 9h6"/></g>
+  <text x="200" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#94a3b8">Gabinete</text>
+</svg>

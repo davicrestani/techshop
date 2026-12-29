@@ -1,0 +1,8 @@
+config/email.local.php
+config/gemini.local.php
+vendor/
+storage/emails/*
+!storage/emails/.gitkeep
+img/produtos/*
+!img/produtos/.gitkeep
+!img/produtos/.htaccess

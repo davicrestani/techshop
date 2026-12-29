@@ -1,0 +1,170 @@
+TECHSHOP — COMO RODAR
+=====================
+
+COMO RODAR NO XAMPP
+-------------------
+Pasta do projeto: C:\xampp\htdocs\techshop   (acesse http://localhost/techshop/ — nunca abra o arquivo direto)
+Requer PHP 8.1 ou mais novo (o XAMPP atual vem com 8.2).
+
+1. XAMPP: ligue Apache e MySQL.
+2. Banco de dados (phpMyAdmin > aba Importar): importe sql/projeto_tcc.sql
+     ATENÇÃO: ele APAGA e recria as tabelas, com produtos, pedidos e contas de exemplo.
+3. Na pasta do projeto, no terminal:  composer install
+   (baixa o PHPMailer, usado para enviar e-mails, para a pasta vendor/)
+4. Confira config/database.php (usuário/senha do MySQL; no XAMPP normalmente root e senha vazia).
+
+CONTAS (banco de exemplo)
+----------------------------------------------------------------------
+  Administrador: admin@example.com / Admin@123
+  Cliente:       cliente@example.com    / Cliente@123   (criado ao importar sql/projeto_tcc.sql)
+  Clientes fictícios de demonstração (todos com a senha Cliente@123), com compras, avaliações e
+  conversas encerradas no suporte: mariana.souza, rafael.oliveira, camila.ferreira, lucas.martins,
+  beatriz.almeida e gabriel.ribeiro (@example.com). Para criá-los: php sql/clientes_ficticios.php
+  (quem já existe é pulado; os dados são inventados e nenhum e-mail é enviado).
+  Cupons:        BEMVINDO10 (10%)  e  TECH50 (R$ 50 em compras a partir de R$ 500)
+  CPF de teste válido para o checkout: 529.982.247-25
+
+ESQUECI MINHA SENHA (código por e-mail)
+---------------------------------------
+ - Login em duas etapas: e-mail + senha e depois um código de 6 dígitos enviado por e-mail (opção "Confiar neste navegador por 30 dias"). Desligar: LOGIN_DUAS_ETAPAS = false em config/loja.php.
+ - Esqueci minha senha: a pessoa informa o e-mail, recebe um código de 6 dígitos, digita o código + a nova senha e já entra.
+ - O código vale 10 minutos, aceita 5 erros e só pode ser usado uma vez (regras em config/loja.php).
+
+PARA O CÓDIGO CHEGAR DE VERDADE NO GMAIL
+----------------------------------------
+ Sem configurar, o e-mail com o código NÃO é enviado: ele é salvo em storage/emails/ (abra o .html no navegador).
+ Para enviar de verdade (passo a passo):
+   1. Na conta Google que vai ENVIAR os e-mails da loja (pode ser a sua): Gerenciar sua Conta do Google >
+      Segurança > ative a "Verificação em duas etapas" DO GOOGLE (exigência do Google para criar senha de app;
+      não tem nada a ver com o login da loja).
+   2. Abra https://myaccount.google.com/apppasswords , crie uma senha de app com o nome "TechShop" e copie a
+      senha de 16 letras que aparece (ela só é mostrada uma vez).
+   3. Copie config/email.local.example.php para config/email.local.php e preencha:
+        'smtp_usuario' => 'seu-gmail@gmail.com',  'smtp_senha' => 'a senha de app de 16 letras',
+        'remetente'    => 'seu-gmail@gmail.com'
+   4. Rode "composer install" na pasta do projeto (instala o PHPMailer).
+   5. Teste: use "Esqueci minha senha". Se o código não chegar, olhe a caixa de spam e o log de erros do Apache
+      (XAMPP: C:\xampp\apache\logs\error.log) — erros de senha aparecem lá como "E-mail não enviado".
+ NUNCA coloque a senha de app no GitHub nem envie o email.local.php para ninguém.
+
+ASSISTENTE DE IA NO CHAT (Google Gemini)
+----------------------------------------
+ - Com a chave configurada, o chat da loja é atendido primeiro pelo Gemini, que responde com os dados reais da loja
+   (catálogo com preço e estoque, frete, pagamento, Monte seu PC) e com os pedidos recentes do cliente logado.
+ - A conversa passa para o atendente humano (seção Atendimento do painel) quando o cliente clica em "Falar com um
+   atendente", quando a IA decide (pedido de pessoa, reclamação, problema que exige ação da loja, assunto que ela não
+   sabe) ou quando a API falha. No painel, "Assumir conversa" / "Devolver para a IA"; responder também assume.
+ - Nunca são enviados ao Google: CPF, telefone, endereço, senha.
+ Para ligar:
+   1. Acesse https://aistudio.google.com/apikey , entre com uma conta Google e crie uma chave ("Create API key").
+   2. Copie config/gemini.local.example.php para config/gemini.local.php e cole a chave no lugar de SUA_CHAVE_AQUI.
+   3. Teste no terminal:  php tests/testar-gemini.php   (ou com uma pergunta: php tests/testar-gemini.php "Tem RTX 4060?")
+ Sem a chave (ou com 'ativo' => false), o chat funciona como antes, só com atendimento humano.
+ Modelo padrão: gemini-3.5-flash-lite (nível gratuito). No nível gratuito, o Google pode usar as conversas para
+ melhorar os produtos dele; a Política de privacidade da loja avisa o cliente quando a IA está ligada.
+ NUNCA envie o gemini.local.php para ninguém nem coloque no GitHub.
+
+ESTRUTURA
+---------
+  Páginas:     techshop-loja-virtual (início), produtos (catálogo), produto (detalhe), monte-seu-pc,
+               techshop-carrinho, finalizar-compra, pedido-confirmado, login,
+               esqueci-senha, minha-conta, admin, institucional, 404
+  Dados (JSON): auth-login/verificar-login/register/logout/me/esqueci/reenviar/redefinir, dados-produtos, dados-carrinho, dados-cupom,
+               dados-conta, dados-avaliacao, dados-admin, dados-upload,
+               dados-pedido (finaliza a compra: cria o pedido, reserva o estoque e aprova o pagamento simulado),
+               dados-chat (chat de atendimento do cliente)
+  Base:        _bootstrap.php (sessão segura, banco, funções comuns) e _init.php (base dos endpoints JSON + CSRF)
+  Partes:      partials/head.php, header.php, footer.php (iguais em todas as páginas da loja)
+  Regras:      config/loja.php (prazos e limites), verificacao.php (código por e-mail: esqueci minha senha e login em duas etapas), ia.php (assistente de IA do chat), frete.php, categorias.php, produtos.php, cupons.php,
+               pedidos.php (estoque e confirmação de pagamento), pagamento.php (formas de pagamento), chat.php, validacao.php (CPF, CEP...), email.php, database.php
+  Segredos:    config/email.local.php (senha do e-mail) e config/gemini.local.php (chave da IA) — não envie para ninguém
+  Testes:      tests/ (veja abaixo)
+
+PAGAMENTO E ESTOQUE
+-------------------
+ >>> MODO ATUAL: PAGAMENTO SIMULADO (PAGAMENTO_SIMULADO = true em config/loja.php) <<<
+ - O cliente paga com Pix e clica em "Finalizar e pagar". O pagamento é aprovado NA HORA, sem
+   cobrança e sem falar com nenhum serviço externo. O cliente vai direto para a tela "Pagamento confirmado!".
+ - O pedido já nasce "Pago": o estoque baixa, o cupom conta um uso, o cliente recebe o e-mail
+   "Pagamento confirmado" e o pedido aparece no painel do admin em Pedidos > "A enviar".
+ - A partir daí o admin segue o andamento: Em preparação > Enviado (com código de rastreio) > Entregue.
+ - Cartão de crédito aparece no checkout como "Em desenvolvimento" (não dá para escolher). Boleto não é oferecido.
+ - A loja NÃO usa nenhuma API de pagamento (nem Mercado Pago): tudo fica em config/pagamento.php.
+ Para usar o modo manual (descrito abaixo), troque para PAGAMENTO_SIMULADO = false.
+
+ No modo manual:
+ - Ao clicar em "Finalizar pedido", o pedido é criado como "Aguardando pagamento", o estoque fica RESERVADO
+   e os itens saem do carrinho.
+ - Não pago em 72 horas (config/loja.php) ou cancelado (pelo cliente em "Minha conta" ou pelo admin):
+   o estoque volta. Um pedido que expirou ainda pode ser confirmado se o pagamento chegar atrasado.
+ - O faturamento, o ticket médio e os gráficos do admin contam só pedidos pagos (e os antigos "legado").
+ - O admin só consegue preparar/enviar pedidos pagos; para "Enviado" é preciso informar o código de rastreio.
+
+ MODO MANUAL (PAGAMENTO_SIMULADO = false): Pix e boleto
+ - Nenhum valor é cobrado. O ADMINISTRADOR confirma o pagamento no painel (Pedidos > "Confirmar pagamento").
+   Aí o pedido vira "Pago", o cliente recebe um e-mail e o pedido pode ser preparado e enviado.
+
+E-MAILS
+-------
+ Sem configuração, os e-mails (código do esqueci minha senha, pedido recebido e pagamento confirmado) são SALVOS em storage/emails/
+ como .html — abra no navegador para mostrar na apresentação. Para enviar de verdade, veja
+ "PARA O CÓDIGO CHEGAR DE VERDADE NO GMAIL" acima.
+
+CHAT DE ATENDIMENTO
+-------------------
+ - Em todas as páginas da loja aparece um botão redondo de chat (começa no canto inferior esquerdo). O cliente pode
+   arrastar o botão para qualquer lugar; ao soltar, ele desliza e gruda na borda esquerda ou direita mais próxima
+   (um "arremesso" rápido escolhe o lado pela direção). A posição fica salva no navegador e vale para todas as páginas.
+ - Clique no botão: abre a janelinha de conversa. Cliente logado já é identificado; visitante informa nome e e-mail
+   na primeira mensagem (se ele entrar na conta depois, a conversa passa para a conta dele).
+ - O admin responde em Painel admin > Atendimento: lista de conversas (abertas/encerradas), contador de não lidas no
+   menu (e um aviso se chegar mensagem enquanto ele está em outra seção), respostas rápidas, "Ver ficha" do cliente e
+   "Encerrar conversa". O admin não vê o botão de chat na loja.
+ - As mensagens chegam sozinhas: o navegador consulta o servidor a cada 3 s com o chat aberto (15 s fechado, só para o
+   contador). Não precisa de nenhum servidor extra: funciona no XAMPP. Anti-spam: até 15 mensagens por minuto.
+ - Arquivos: js/chat.js e styles/chat.css (botão e janela), dados-chat.php (cliente), config/chat.php (regras),
+   ações chat* em dados-admin.php. Tabelas chat_conversas e chat_mensagens: a loja cria sozinha em banco antigo
+   (ou importe sql/atualizar-chat.sql); instalação nova já vem com elas.
+
+FOTOS DOS PRODUTOS
+------------------
+ - Os 42 produtos de exemplo vêm com imagens em img/catalogo/: 41 fotos, que pertencem aos fabricantes e são
+   usadas só para fins acadêmicos, e 1 ilustração (Ryzen 5 5600). As fontes estão em MUDANCAS.md.
+ - Banco que você já tinha: importe sql/atualizar-fotos.sql (só preenche produtos SEM foto; pode rodar mais de uma vez).
+ - Trocar por fotos reais: Painel admin > Produtos > "Enviar várias fotos". Selecione ou arraste vários arquivos de uma vez.
+   Dê a cada arquivo o NÚMERO do produto (ex.: 19.jpg) ou PARTE DO NOME (ex.: rtx-4060.jpg) e a loja encontra o produto
+   sozinha; o que ela não reconhecer você escolhe na lista. Fotos grandes (celular) são reduzidas automaticamente.
+   Para um produto só, use "Editar" > "Enviar foto do computador".
+ - As fotos enviadas pelo painel ficam em img/produtos/ (essa pasta não vai para o GitHub, veja o .gitignore).
+
+MONTE SEU PC
+------------
+ - "Adicionar montagem ao carrinho": as peças entram no carrinho AGRUPADAS num cartão "PC montado" (processador,
+   placa de vídeo, nº de peças e total). Clique nele para abrir/fechar as peças. Dá para mudar a quantidade ou tirar
+   uma peça, "Editar no Monte seu PC" (volta com as mesmas peças escolhidas) ou "Remover montagem" (tira todas).
+   No resumo do checkout a montagem aparece numa linha só. No pedido as peças viram itens normais.
+ - Como funciona: a tabela carrinho_itens tem a coluna "montagem" com as peças escolhidas (ex.: cpu=1&motherboard=8...).
+   Vazia = produto avulso. O estoque é conferido somando o produto avulso e dentro de montagens.
+   Banco antigo: a loja cria a coluna sozinha na primeira vez que o carrinho é usado (ou importe sql/atualizar-montagem.sql).
+ - "Copiar resumo": copia um texto com as peças, os preços, o total e a compatibilidade, para colar onde quiser.
+
+OFERTAS (painel admin > Ofertas)
+--------------------------------
+ - "+ Colocar produto em oferta": escolha o produto e informe a % de desconto OU o preço da oferta.
+   O preço normal fica guardado e aparece riscado na loja.
+ - Editar: muda o preço da oferta (o desconto é sempre calculado sobre o preço normal).
+ - Tirar da oferta: o produto volta ao preço normal.
+ - ⭐ Oferta da semana: o produto que aparece no destaque grande da página inicial. Escolha um produto em
+   oferta, ou deixe "Automática" (a loja usa a oferta com maior desconto). Se a oferta da semana sair de
+   oferta, esgotar ou for arquivada, a loja volta sozinha para a automática.
+
+TESTES AUTOMÁTICOS
+------------------
+  php tests/testes.php            regras de negócio: CPF, cupons, códigos por e-mail, navegador confiável, IA do chat, estoque e pagamento (usa o banco e limpa depois)
+  php tests/testar-gemini.php     faz uma pergunta real ao Gemini com os dados da loja (precisa da chave em config/gemini.local.php)
+
+OBSERVAÇÕES
+-----------
+ - A página de erro 404 (.htaccess) supõe que a pasta se chama "techshop". Se mudar o nome, ajuste a última linha do .htaccess.
+ - A busca de endereço pelo CEP usa o ViaCEP (precisa de internet); sem internet, preencha o endereço à mão.
+ - O que mudou em relação à versão anterior está em MUDANCAS.md.

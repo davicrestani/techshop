@@ -1,0 +1,18 @@
+Options -Indexes
+
+# Bloqueia acesso direto pelo navegador a arquivos internos
+RedirectMatch 403 ^/.*/(config|vendor|sql|partials|storage|tests)(/|$)
+<FilesMatch "(^\.|composer\.(json|lock)$|\.sql$|\.md$|\.local\.php$|^_.*\.php$|LEIA-ME\.txt$)">
+    Require all denied
+</FilesMatch>
+
+# Cabeçalhos de segurança
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Página de erro 404 amigável
+ErrorDocument 404 /techshop/404.php

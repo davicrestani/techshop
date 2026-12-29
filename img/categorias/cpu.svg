@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Processador">
+  <rect width="400" height="300" fill="#eef2f7"/>
+  <g transform="translate(128 56) scale(6)" fill="none" stroke="#64748b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v3M12 2v3M15 2v3M9 19v3M12 19v3M15 19v3M2 9h3M2 12h3M2 15h3M19 9h3M19 12h3M19 15h3"/></g>
+  <text x="200" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#94a3b8">Processador</text>
+</svg>
